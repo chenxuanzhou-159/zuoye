@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>性能测试报告</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+    <!-- 配置Tailwind自定义颜色和字体 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36CFC9',
+                        success: '#52C41A',
+                        warning: '#FAAD14',
+                        danger: '#FF4D4F',
+                        dark: '#1D2129',
+                        'gray-light': '#F2F3F5',
+                        'gray-medium': '#C9CDD4'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-shadow {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+            .transition-custom {
+                transition: all 0.3s ease;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-dark">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-tachometer text-primary text-2xl"></i>
+                <h1 class="text-xl font-bold text-dark">性能测试报告</h1>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#summary" class="text-gray-600 hover:text-primary transition-custom">摘要</a>
+                <a href="#metrics" class="text-gray-600 hover:text-primary transition-custom">性能指标</a>
+                <a href="#details" class="text-gray-600 hover:text-primary transition-custom">详细数据</a>
+                <a href="#conclusion" class="text-gray-600 hover:text-primary transition-custom">结论</a>
+            </div>
+            <button class="md:hidden text-gray-600">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <!-- 报告基本信息 -->
+        <section class="mb-12 bg-white rounded-xl p-6 card-shadow">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-500 mb-2">测试名称</h2>
+                    <p class="text-xl font-bold">电商平台负载性能测试 v2.3</p>
+                </div>
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-500 mb-2">测试时间</h2>
+                    <p class="text-xl">2023年6月15日 09:30 - 11:45</p>
+                </div>
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-500 mb-2">测试环境</h2>
+                    <p class="text-xl">生产环境镜像</p>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-6 border-t border-gray-100">
+                <div class="flex flex-wrap gap-4">
+                    <div class="flex items-center">
+                        <span class="inline-block w-3 h-3 rounded-full bg-success mr-2"></span>
+                        <span class="text-success font-medium">通过</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="inline-block w-3 h-3 rounded-full bg-warning mr-2"></span>
+                        <span class="text-warning font-medium">需关注</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="inline-block w-3 h-3 rounded-full bg-danger mr-2"></span>
+                        <span class="text-danger font-medium">未通过</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 测试摘要 -->
+        <section id="summary" class="mb-12">
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <i class="fa fa-file-text-o text-primary mr-3"></i>测试摘要
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- 关键指标卡片 -->
+                <div class="bg-white rounded-xl p-6 card-shadow hover:shadow-lg transition-custom">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-gray-500 font-medium">平均响应时间</h3>
+                            <p class="text-3xl font-bold mt-1">236 ms</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                            <i class="fa fa-clock-o text-primary"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-center text-success text-sm">
+                        <i class="fa fa-arrow-down mr-1"></i>
+                        <span>较上次测试提升 12.3%</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 card-shadow hover:shadow-lg transition-custom">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-gray-500 font-medium">吞吐量</h3>
+                            <p class="text-3xl font-bold mt-1">1,284 req/sec</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center">
+                            <i class="fa fa-exchange text-secondary"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-center text-success text-sm">
+                        <i class="fa fa-arrow-up mr-1"></i>
+                        <span>较上次测试提升 8.7%</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 card-shadow hover:shadow-lg transition-custom">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-gray-500 font-medium">错误率</h3>
+                            <p class="text-3xl font-bold mt-1">0.12%</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-success/10 flex items-center justify-center">
+                            <i class="fa fa-check-circle text-success"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-center text-success text-sm">
+                        <i class="fa fa-arrow-down mr-1"></i>
+                        <span>较上次测试降低 0.05%</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 card-shadow hover:shadow-lg transition-custom">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-gray-500 font-medium">最大并发用户</h3>
+                            <p class="text-3xl font-bold mt-1">5,000</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-warning/10 flex items-center justify-center">
+                            <i class="fa fa-users text-warning"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-center text-warning text-sm">
+                        <i class="fa fa-exclamation-triangle mr-1"></i>
+                        <span>接近系统承载极限</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl p-6 card-shadow">
+                <h3 class="text-xl font-bold mb-4">测试概述</h3>
+                <p class="text-gray-700 mb-4">
+                    本次测试针对电商平台进行了全面的性能评估，包括首页加载、商品搜索、购物车操作和结账流程等核心业务场景。
+                    测试模拟了从100到5000用户的逐步加压过程，持续时间为135分钟，以验证系统在不同负载下的表现。
+                </p>
+                <p class="text-gray-700">
+                    总体而言，系统在3000用户并发以下表现稳定，响应时间保持在200ms以内，错误率低于0.1%。当并发用户超过4000时，
+                    部分API接口响应时间明显增加，特别是商品搜索接口在5000用户并发时响应时间达到890ms，超出了预设阈值。
+                </p>
+            </div>
+        </section>
+
+        <!-- 性能指标 -->
+        <section id="metrics" class="mb-12">
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <i class="fa fa-bar-chart text-primary mr-3"></i>性能指标分析
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <!-- 响应时间图表 -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h3 class="text-xl font-bold mb-4">响应时间趋势 (ms)</h3>
+                    <div class="h-80">
+                        <canvas id="responseTimeChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- 吞吐量图表 -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h3 class="text-xl font-bold mb-4">吞吐量趋势 (req/sec)</h3>
+                    <div class="h-80">
+                        <canvas id="throughputChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- 错误率图表 -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h3 class="text-xl font-bold mb-4">错误率 (%)</h3>
+                    <div class="h-80">
+                        <canvas id="errorRateChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- CPU和内存使用率 -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h3 class="text-xl font-bold mb-4">服务器资源使用率 (%)</h3>
+                    <div class="h-80">
+                        <canvas id="resourceUsageChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 详细数据 -->
+        <section id="details" class="mb-12">
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <i class="fa fa-table text-primary mr-3"></i>接口性能详情
+            </h2>
+
+            <div class="bg-white rounded-xl card-shadow overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-gray-light">
+                                <th class="py-4 px-6 text-left font-semibold text-gray-700">接口名称</th>
+                                <th class="py-4 px-6 text-left font-semibold text-gray-700">平均响应时间 (ms)</th>
+                                <th class="py-4 px-6 text-left font-semibold text-gray-700">95%响应时间 (ms)</th>
+                                <th class="py-4 px-6 text-left font-semibold text-gray-700">吞吐量 (req/sec)</th>
+                                <th class="py-4 px-6 text-left font-semibold text-gray-700">错误率 (%)</th>
+                                <th class="py-4 px-6 text-left font-semibold text-gray-700">状态</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50 transition-custom">
+                                <td class="py-4 px-6">首页加载</td>
+                                <td class="py-4 px-6">186</td>
+                                <td class="py-4 px-6">245</td>
+                                <td class="py-4 px-6">324</td>
+                                <td class="py-4 px-6">0.05</td>
+                                <td class="py-4 px-6"><span class="px-2 py-1 bg-success/10 text-success rounded-full text-sm">通过</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-custom">
+                                <td class="py-4 px-6">商品搜索</td>
+                                <td class="py-4 px-6">428</td>
+                                <td class="py-4 px-6">890</td>
+                                <td class="py-4 px-6">189</td>
+                                <td class="py-4 px-6">0.21</td>
+                                <td class="py-4 px-6"><span class="px-2 py-1 bg-warning/10 text-warning rounded-full text-sm">需关注</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-custom">
+                                <td class="py-4 px-6">商品详情</td>
+                                <td class="py-4 px-6">215</td>
+                                <td class="py-4 px-6">320</td>
+                                <td class="py-4 px-6">256</td>
+                                <td class="py-4 px-6">0.08</td>
+                                <td class="py-4 px-6"><span class="px-2 py-1 bg-success/10 text-success rounded-full text-sm">通过</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-custom">
+                                <td class="py-4 px-6">购物车操作</td>
+                                <td class="py-4 px-6">156</td>
+                                <td class="py-4 px-6">210</td>
+                                <td class="py-4 px-6">205</td>
+                                <td class="py-4 px-6">0.03</td>
+                                <td class="py-4 px-6"><span class="px-2 py-1 bg-success/10 text-success rounded-full text-sm">通过</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-custom">
+                                <td class="py-4 px-6">用户登录</td>
+                                <td class="py-4 px-6">320</td>
+                                <td class="py-4 px-6">450</td>
+                                <td class="py-4 px-6">98</td>
+                                <td class="py-4 px-6">0.15</td>
+                                <td class="py-4 px-6"><span class="px-2 py-1 bg-success/10 text-success rounded-full text-sm">通过</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-custom">
+                                <td class="py-4 px-6">结账流程</td>
+                                <td class="py-4 px-6">650</td>
+                                <td class="py-4 px-6">1200</td>
+                                <td class="py-4 px-6">52</td>
+                                <td class="py-4 px-6">0.32</td>
+                                <td class="py-4 px-6"><span class="px-2 py-1 bg-danger/10 text-danger rounded-full text-sm">未通过</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 测试环境配置 -->
+            <div class="mt-8 bg-white rounded-xl p-6 card-shadow">
+                <h3 class="text-xl font-bold mb-4">测试环境配置</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-gray-700 mb-3">服务器配置</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fa fa-server text-primary mt-1 mr-2"></i>
+                                <span>应用服务器: 8核CPU, 16GB内存, 4台负载均衡</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-database text-primary mt-1 mr-2"></i>
+                                <span>数据库服务器: 16核CPU, 32GB内存, 主从架构</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-microchip text-primary mt-1 mr-2"></i>
+                                <span>缓存服务器: 4核CPU, 8GB内存, Redis集群</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-cloud text-primary mt-1 mr-2"></i>
+                                <span>CDN: 阿里云CDN, 全球节点</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-semibold text-gray-700 mb-3">测试参数</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fa fa-sliders text-primary mt-1 mr-2"></i>
+                                <span>用户并发范围: 100 - 5000 用户</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-clock-o text-primary mt-1 mr-2"></i>
+                                <span>测试持续时间: 135分钟 (包括逐步加压和稳定期)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-random text-primary mt-1 mr-2"></i>
+                                <span>业务场景比例: 首页(30%)、搜索(25%)、详情(20%)、购物车(15%)、结账(10%)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-line-chart text-primary mt-1 mr-2"></i>
+                                <span>加压策略: 每15分钟增加1000用户</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 结论与建议 -->
+        <section id="conclusion" class="mb-12">
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <i class="fa fa-lightbulb-o text-primary mr-3"></i>结论与建议
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-white rounded-xl p-6 card-shadow">
+                    <h3 class="text-xl font-bold mb-4">测试结论</h3>
+
+                    <div class="space-y-4 text-gray-700">
+                        <p class="flex items-start">
+                            <i class="fa fa-check-circle text-success mt-1 mr-3 text-lg"></i>
+                            <span>系统在3000用户并发以下表现良好，所有核心业务指标均满足性能要求</span>
+                        </p>
+                        <p class="flex items-start">
+                            <i class="fa fa-check-circle text-success mt-1 mr-3 text-lg"></i>
+                            <span>首页加载和购物车操作性能优异，响应时间稳定在200ms以内</span>
+                        </p>
+                        <p class="flex items-start">
+                            <i class="fa fa-exclamation-triangle text-warning mt-1 mr-3 text-lg"></i>
+                            <span>商品搜索接口在高并发下(>4000用户)性能下降明显，95%响应时间超出预设阈值</span>
+                        </p>
+                        <p class="flex items-start">
+                            <i class="fa fa-times-circle text-danger mt-1 mr-3 text-lg"></i>
+                            <span>结账流程在高负载下响应时间过长，且错误率较高(0.32%)，需要重点优化</span>
+                        </p>
+                        <p class="flex items-start">
+                            <i class="fa fa-exclamation-triangle text-warning mt-1 mr-3 text-lg"></i>
+                            <span>数据库服务器在5000用户并发时CPU使用率达到85%，接近瓶颈</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h3 class="text-xl font-bold mb-4">优化建议</h3>
+
+                    <ul class="space-y-4 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fa fa-arrow-right text-primary mt-1 mr-3"></i>
+                            <span>优化商品搜索算法，增加缓存层，减少数据库查询</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-arrow-right text-primary mt-1 mr-3"></i>
+                            <span>重构结账流程，拆分长事务，优化数据库操作</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-arrow-right text-primary mt-1 mr-3"></i>
+                            <span>考虑增加数据库服务器资源或读写分离架构</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-arrow-right text-primary mt-1 mr-3"></i>
+                            <span>对静态资源实施更有效的缓存策略，减轻服务器负担</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-arrow-right text-primary mt-1 mr-3"></i>
+                            <span>针对高并发场景进行专项压力测试和优化</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 后续计划 -->
+            <div class="mt-6 bg-white rounded-xl p-6 card-shadow">
+                <h3 class="text-xl font-bold mb-4">后续测试计划</h3>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-gray-light">
+                                <th class="py-3 px-4 text-left font-semibold text-gray-700">测试类型</th>
+                                <th class="py-3 px-4 text-left font-semibold text-gray-700">计划时间</th>
+                                <th class="py-3 px-4 text-left font-semibold text-gray-700">测试重点</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr>
+                                <td class="py-3 px-4">优化后验证测试</td>
+                                <td class="py-3 px-4">2023年6月22日</td>
+                                <td class="py-3 px-4">验证商品搜索和结账流程优化效果</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4">长时间稳定性测试</td>
+                                <td class="py-3 px-4">2023年6月25日</td>
+                                <td class="py-3 px-4">3000用户并发下持续8小时运行</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4">峰值容量测试</td>
+                                <td class="py-3 px-4">2023年6月30日</td>
+                                <td class="py-3 px-4">验证系统在6000-8000用户并发下的表现</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center">
+                        <i class="fa fa-tachometer text-primary text-xl mr-2"></i>
+                        <span class="font-bold text-lg">性能测试报告</span>
+                    </div>
+                    <p class="text-gray-400 mt-2">生成时间: 2023年6月15日 14:30</p>
+                </div>
+
+                <div class="flex space-x-6">
+                    <div>
+                        <h4 class="font-semibold mb-2">测试团队</h4>
+                        <p class="text-gray-400">性能测试组</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-2">联系方式</h4>
+                        <p class="text-gray-400">performance@example.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-6 border-t border-gray-800 text-center text-gray-500">
+                <p>© 2023 电商平台技术部. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 页面加载完成后初始化图表
+        document.addEventListener('DOMContentLoaded', function() {
+            // 响应时间图表
+            const responseTimeCtx = document.getElementById('responseTimeChart').getContext('2d');
+            new Chart(responseTimeCtx, {
+                type: 'line',
+                data: {
+                    labels: ['100', '1000', '2000', '3000', '4000', '5000'],
+                    datasets: [
+                        {
+                            label: '平均响应时间',
+                            data: [120, 156, 189, 236, 350, 480],
+                            borderColor: '#165DFF',
+                            backgroundColor: 'rgba(22, 93, 255, 0.1)',
+                            tension: 0.3,
+                            fill: true
+                        },
+                        {
+                            label: '95%响应时间',
+                            data: [180, 220, 280, 350, 520, 890],
+                            borderColor: '#36CFC9',
+                            backgroundColor: 'rgba(54, 207, 201, 0.1)',
+                            tension: 0.3,
+                            fill: true
+                        },
+                        {
+                            label: '阈值',
+                            data: [500, 500, 500, 500, 500, 500],
+                            borderColor: '#FAAD14',
+                            borderDash: [5, 5],
+                            fill: false,
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: '并发用户数'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: '响应时间 (ms)'
+                            },
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // 吞吐量图表
+            const throughputCtx = document.getElementById('throughputChart').getContext('2d');
+            new Chart(throughputCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['100', '1000', '2000', '3000', '4000', '5000'],
+                    datasets: [{
+                        label: '吞吐量 (req/sec)',
+                        data: [186, 452, 785, 1024, 1210, 1284],
+                        backgroundColor: 'rgba(54, 207, 201, 0.7)',
+                        borderColor: 'rgba(54, 207, 201, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: '并发用户数'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: '请求/秒'
+                            },
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // 错误率图表
+            const errorRateCtx = document.getElementById('errorRateChart').getContext('2d');
+            new Chart(errorRateCtx, {
+                type: 'line',
+                data: {
+                    labels: ['100', '1000', '2000', '3000', '4000', '5000'],
+                    datasets: [{
+                        label: '错误率 (%)',
+                        data: [0.01, 0.03, 0.05, 0.08, 0.15, 0.32],
+                        borderColor: '#FF4D4F',
+                        backgroundColor: 'rgba(255, 77, 79, 0.1)',
+                        tension: 0.3,
+                        fill: true,
+                        yAxisID: 'y'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: '并发用户数'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: '错误率 (%)'
+                            },
+                            beginAtZero: true,
+                            max: 0.5
+                        }
+                    }
+                }
+            });
+
+            // 服务器资源使用率图表
+            const resourceUsageCtx = document.getElementById('resourceUsageChart').getContext('2d');
+            new Chart(resourceUsageCtx, {
+                type: 'line',
+                data: {
+                    labels: ['100', '1000', '2000', '3000', '4000', '5000'],
+                    datasets: [
+                        {
+                            label: 'CPU使用率 (%)',
+                            data: [20, 35, 48, 62, 75, 85],
+                            borderColor: '#165DFF',
+                            backgroundColor: 'transparent',
+                            tension: 0.3,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: '内存使用率 (%)',
+                            data: [30, 42, 55, 65, 72, 78],
+                            borderColor: '#FAAD14',
+                            backgroundColor: 'transparent',
+                            tension: 0.3,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: '并发用户数'
+                            }
+                        },
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: 'CPU使用率 (%)'
+                            },
+                            min: 0,
+                            max: 100
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: '内存使用率 (%)'
+                            },
+                            min: 0,
+                            max: 100,
+                            grid: {
+                                drawOnChartArea: false
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
